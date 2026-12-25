@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileDown, Mail, Send } from 'lucide-react';
 import { MODEL_PROFILE } from '../data/portfolioData';
 import { EditorialRule } from './EditorialMarks';
 import {
@@ -13,6 +13,7 @@ import { Reveal } from './Reveal';
 
 interface BookingSectionProps {
   onNotify: (message: string) => void;
+  onOpenCompCard: () => void;
 }
 
 interface FormState {
@@ -29,7 +30,10 @@ interface FormErrors {
   message?: string;
 }
 
-export const BookingSection: React.FC<BookingSectionProps> = ({ onNotify }) => {
+export const BookingSection: React.FC<BookingSectionProps> = ({
+  onNotify,
+  onOpenCompCard,
+}) => {
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
@@ -58,12 +62,12 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onNotify }) => {
 
   const buildBriefText = () =>
     [
-      `Booking Inquiry for ${MODEL_PROFILE.displayName}`,
-      `From: ${form.name.trim()} (${form.email.trim()})`,
-      `Project Type: ${form.type}`,
-      `Proposed Date: ${form.date || 'Flexible / To be discussed'}`,
+      `Yêu cầu đặt lịch (Booking) gửi ${MODEL_PROFILE.displayName}`,
+      `Người gửi: ${form.name.trim()} (${form.email.trim()})`,
+      `Loại hình hợp tác: ${form.type}`,
+      `Ngày dự kiến: ${form.date || 'Linh hoạt / Trao đổi thêm'}`,
       '',
-      'Brief:',
+      'Concept & nội dung:',
       form.message.trim(),
     ].join('\n');
 
@@ -72,7 +76,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onNotify }) => {
     if (!validate()) return;
 
     const subject = encodeURIComponent(
-      `[Booking Inquiry] ${form.type} — ${form.name.trim()}`
+      `[Đặt lịch] ${form.type} — ${form.name.trim()}`
     );
     const body = encodeURIComponent(buildBriefText());
     const mailtoUrl = `mailto:${MODEL_PROFILE.contact.email}?subject=${subject}&body=${body}`;
@@ -200,13 +204,23 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onNotify }) => {
                 </div>
               </div>
 
-              {/* Location */}
+              {/* Location & Comp Card PDF */}
               <div className="pt-5 border-t border-[#C8B598]/15 flex items-end justify-between gap-4">
-                <div>
-                  <span className="block text-[10px] tracking-[0.22em] uppercase text-[#C8B598] mb-1.5">
-                    Khu vực hoạt động
-                  </span>
-                  <p className="text-sm text-[#F4EFE6]">{MODEL_PROFILE.contact.location}</p>
+                <div className="space-y-4">
+                  <div>
+                    <span className="block text-[10px] tracking-[0.22em] uppercase text-[#C8B598] mb-1.5">
+                      Khu vực hoạt động
+                    </span>
+                    <p className="text-sm text-[#F4EFE6]">{MODEL_PROFILE.contact.location}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onOpenCompCard}
+                    className="inline-flex items-center gap-2 border border-[#C8B598]/45 px-4 py-2 text-[10px] tracking-[0.2em] uppercase text-[#DECBA9] hover:bg-[#C8B598] hover:text-[#0F0D0C] transition-colors cursor-pointer"
+                  >
+                    <FileDown size={13} />
+                    <span>Tải Comp Card (PDF)</span>
+                  </button>
                 </div>
                 <EditorialSeal
                   topText="ĐANG MỞ BOOKING · "
@@ -214,7 +228,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({ onNotify }) => {
                   centerText="26"
                   size={84}
                   tone="dark"
-                  className="hidden sm:flex"
+                  className="hidden sm:flex shrink-0"
                 />
               </div>
             </div>

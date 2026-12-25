@@ -197,7 +197,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           <p>
             {MODEL_PROFILE.profession} · {MODEL_PROFILE.location}
           </p>
-          <p className="pt-1 text-[#C8B598]">{MODEL_PROFILE.contact.email}</p>
+          <div className="pt-2 flex flex-col gap-1.5">
+            <a
+              href={`mailto:${MODEL_PROFILE.contact.email}`}
+              className="text-[#C8B598] hover:text-[#F4EFE6] transition-colors break-all"
+            >
+              {MODEL_PROFILE.contact.email}
+            </a>
+            <a
+              href={MODEL_PROFILE.contact.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#B3AEA7] hover:text-[#F4EFE6] transition-colors"
+            >
+              {MODEL_PROFILE.contact.facebookLabel}
+            </a>
+          </div>
         </div>
       </div>
     </>

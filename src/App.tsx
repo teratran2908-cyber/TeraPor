@@ -9,6 +9,7 @@ import { AboutProfileSection } from './components/AboutProfileSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { AlbumDetailModal } from './components/AlbumDetailModal';
+import { CompCardModal } from './components/CompCardModal';
 
 function getAlbumIdFromHash(): string | null {
   const hash = window.location.hash;
@@ -25,6 +26,7 @@ export default function App() {
   );
   const [isPlaying, setIsPlaying] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [compCardOpen, setCompCardOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const notify = useCallback((message: string) => {
@@ -115,8 +117,11 @@ export default function App() {
         />
         <SelectedWorksSection onOpenAlbum={openAlbum} />
         <CollectionShowcase onOpenAlbum={openAlbum} />
-        <AboutProfileSection />
-        <BookingSection onNotify={notify} />
+        <AboutProfileSection onOpenCompCard={() => setCompCardOpen(true)} />
+        <BookingSection
+          onNotify={notify}
+          onOpenCompCard={() => setCompCardOpen(true)}
+        />
       </main>
 
       <Footer onNavigate={handleNavigate} />
@@ -129,9 +134,11 @@ export default function App() {
         />
       )}
 
+      {compCardOpen && <CompCardModal onClose={() => setCompCardOpen(false)} />}
+
       {/* Subtle Editorial Toast */}
       <div
-        className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] transition-all duration-300 pointer-events-none ${
+        className={`no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] transition-all duration-300 pointer-events-none ${
           toast ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
         }`}
         role="status"

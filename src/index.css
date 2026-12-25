@@ -319,3 +319,46 @@ body {
     animation: none !important;
   }
 }
+
+/* Single-page A4 Comp Card PDF Export */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1d1916 !important;
+    overflow: visible !important;
+  }
+  body > #root > div > header,
+  body > #root > div > main,
+  body > #root > div > footer,
+  .no-print {
+    display: none !important;
+  }
+  .comp-card-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .comp-card-modal-backdrop > div {
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  #comp-card-print-sheet {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #f6f2ea !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+

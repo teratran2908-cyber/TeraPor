@@ -8,9 +8,16 @@ import {
   OrbitalRings,
   SilkCurve,
 } from './AtmosphereLayers';
+import { FileDown } from 'lucide-react';
 import { Reveal } from './Reveal';
 
-export const AboutProfileSection: React.FC = () => {
+interface AboutProfileSectionProps {
+  onOpenCompCard: () => void;
+}
+
+export const AboutProfileSection: React.FC<AboutProfileSectionProps> = ({
+  onOpenCompCard,
+}) => {
   return (
     <section
       id="about"
@@ -133,13 +140,18 @@ export const AboutProfileSection: React.FC = () => {
 
             {/* Agency Measurements Frosted Comp Card Strip */}
             <div className="mt-10 p-6 sm:p-8 border border-[#2C2520]/18 bg-[#F8F4ED]/72 backdrop-blur-md">
-              <div className="flex items-center justify-between mb-6 pb-3 border-b border-[#2C2520]/14">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-[#2C2520]/14">
                 <p className="text-[10px] tracking-[0.24em] uppercase text-[#72222A]">
                   Số đo người mẫu · Comp Card
                 </p>
-                <span className="font-condensed text-xs tracking-[0.14em] text-[#5C5349]">
-                  {MODEL_PROFILE.location.toUpperCase()}
-                </span>
+                <button
+                  type="button"
+                  onClick={onOpenCompCard}
+                  className="inline-flex items-center gap-2 border border-[#72222A]/45 bg-[#F6F2EA] px-3.5 py-1.5 text-[10px] tracking-[0.18em] uppercase text-[#72222A] hover:bg-[#72222A] hover:text-[#F4EFE6] transition-colors cursor-pointer"
+                >
+                  <FileDown size={13} />
+                  <span>Tải Comp Card (PDF)</span>
+                </button>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
                 {MODEL_PROFILE.stats.map((stat) => (
