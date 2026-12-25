@@ -120,10 +120,10 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                   onClick={() => onOpenAlbum(album.id)}
                   className="group block w-full text-left cursor-pointer"
                 >
-                  <div className="relative">
+                  <div className="relative isolate">
                     {/* Fine offset architectural backing plate */}
                     <div
-                      className={`pointer-events-none absolute border border-[#C8B598]/24 transition-transform duration-700 group-hover:translate-x-1.5 group-hover:translate-y-1.5 ${
+                      className={`pointer-events-none absolute -z-10 border border-[#C8B598]/24 transition-transform duration-700 group-hover:translate-x-1.5 group-hover:translate-y-1.5 ${
                         idx === 0 ? 'inset-3 -right-3 -bottom-3' : 'inset-2 -right-2.5 -bottom-2.5'
                       }`}
                       aria-hidden="true"
@@ -153,9 +153,9 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                       </span>
                     </div>
 
-                    {/* Overlapping tiny detail plate on lead feature */}
+                    {/* Overlapping tiny detail plate cleanly tucked inside right edge */}
                     {idx === 0 && secondary && (
-                      <div className="hidden lg:block absolute -right-8 -bottom-10 z-20 w-28 bg-[#13100E]/90 backdrop-blur-md p-1.5 border border-[#C8B598]/40 shadow-2xl transition-transform duration-500 group-hover:-translate-y-2">
+                      <div className="hidden lg:block absolute right-4 -bottom-9 z-20 w-24 bg-[#13100E]/92 backdrop-blur-md p-1.5 border border-[#C8B598]/42 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1.5">
                         <div className="aspect-[3/4] overflow-hidden">
                           <DriveImage
                             driveId={secondary.driveId}
@@ -169,7 +169,7 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
                     )}
                   </div>
 
-                  <div className={`mt-5 ${idx === 0 ? 'lg:mt-10' : ''} pt-3.5 border-t border-[#C8B598]/24 flex items-start justify-between gap-3`}>
+                  <div className={`mt-5 ${idx === 0 ? 'lg:mt-14' : ''} pt-3.5 border-t border-[#C8B598]/24 flex items-start justify-between gap-3`}>
                     <div>
                       <p className="text-[10px] tracking-[0.22em] uppercase text-[#C8B598]">
                         {role} · {album.year}

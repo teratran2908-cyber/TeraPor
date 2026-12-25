@@ -62,15 +62,15 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
       onClick={() => onOpen(album.id)}
       className="group relative block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8B598]"
     >
-      <div className="relative">
-        {/* Optional subtle surreal double-exposure echo frame shifted behind */}
+      <div className="relative isolate">
+        {/* Optional subtle surreal double-exposure echo frame strictly behind main photo */}
         {showEchoLayer && echoFrame && (
           <div
-            className={`hidden md:block pointer-events-none absolute -top-5 ${
-              insetPosition === 'left' ? '-right-5' : '-left-5'
-            } w-[68%] h-[78%] overflow-hidden opacity-24 border ${
+            className={`hidden md:block pointer-events-none absolute -top-4 ${
+              insetPosition === 'left' ? 'right-3' : 'left-3'
+            } -z-10 w-[72%] h-[76%] overflow-hidden opacity-24 border ${
               isLight ? 'border-[#5B6D78]/35' : 'border-[#C8B598]/25'
-            } transition-transform duration-700 group-hover:translate-y-1`}
+            } transition-transform duration-700 group-hover:-translate-y-1`}
             aria-hidden="true"
           >
             <DriveImage
@@ -80,14 +80,14 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
               tone={tone}
               objectPosition="50% 22%"
               containerClassName="w-full h-full"
-              className="blur-[0.6px] opacity-80"
+              className="blur-[0.5px] opacity-80"
             />
           </div>
         )}
 
-        {/* Fine offset hairline frame */}
+        {/* Fine offset hairline frame strictly behind photo */}
         <div
-          className={`pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 border transition-transform duration-700 group-hover:translate-x-3.5 group-hover:translate-y-3.5 ${
+          className={`pointer-events-none absolute inset-0 translate-x-2 translate-y-2 -z-10 border transition-transform duration-700 group-hover:translate-x-3 group-hover:translate-y-3 ${
             isLight ? 'border-[#2C2520]/16' : 'border-[#C8B598]/22'
           }`}
           aria-hidden="true"
@@ -103,7 +103,7 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
         </div>
 
         <div
-          className={`relative w-full ${aspectClass} overflow-hidden ${frameBg} shadow-[0_24px_60px_rgba(0,0,0,0.28)]`}
+          className={`relative z-10 w-full ${aspectClass} overflow-hidden ${frameBg} shadow-[0_24px_60px_rgba(0,0,0,0.28)]`}
         >
           <DriveImage
             driveId={album.cover.driveId}
@@ -116,22 +116,22 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
           />
 
           {/* Metallic light sweep on hover */}
-          <div className="hover-light-sweep pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/22 to-transparent" />
+          <div className="hover-light-sweep pointer-events-none absolute inset-y-0 z-20 w-1/2 bg-gradient-to-r from-transparent via-white/22 to-transparent" />
 
           <div
-            className={`absolute inset-0 transition-opacity duration-500 ${
+            className={`absolute inset-0 z-10 pointer-events-none transition-opacity duration-500 ${
               isLight
-                ? 'bg-gradient-to-t from-[#1A1612]/42 via-transparent to-transparent opacity-0 group-hover:opacity-100'
-                : 'bg-gradient-to-t from-[#0C0909]/62 via-transparent to-transparent opacity-30 group-hover:opacity-70'
+                ? 'bg-gradient-to-t from-[#1A1612]/38 via-transparent to-transparent opacity-0 group-hover:opacity-100'
+                : 'bg-gradient-to-t from-[#0C0909]/58 via-transparent to-transparent opacity-28 group-hover:opacity-65'
             }`}
           />
 
           {/* Top-left editorial issue number */}
           <div
-            className={`absolute top-3 left-3 flex items-center gap-2 px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase backdrop-blur-md border ${
+            className={`absolute top-3 left-3 z-20 flex items-center gap-2 px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase backdrop-blur-md border ${
               isLight
-                ? 'bg-[#F6F4EF]/85 text-[#1D1916] border-[#2C2520]/20'
-                : 'bg-[#0F0D0C]/70 text-[#F4EFE6] border-[#C8B598]/38'
+                ? 'bg-[#F6F4EF]/88 text-[#1D1916] border-[#2C2520]/20'
+                : 'bg-[#0F0D0C]/72 text-[#F4EFE6] border-[#C8B598]/38'
             }`}
           >
             <span className="font-condensed text-sm leading-none tabular-nums">
@@ -145,9 +145,9 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
             )}
           </div>
 
-          {/* Bottom-right open affordance revealed smoothly on hover */}
+          {/* Top-right open affordance so it never collides with bottom detail inset */}
           <div
-            className={`absolute bottom-3 right-3 px-3.5 py-1.5 text-[10px] tracking-[0.22em] uppercase flex items-center gap-1.5 transition-all duration-300 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-md ${
+            className={`absolute top-3 right-3 z-20 px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase flex items-center gap-1.5 transition-all duration-300 -translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-md ${
               isLight
                 ? 'bg-[#1D1916]/92 text-[#F4EFE6]'
                 : 'bg-[#F4EFE6]/92 text-[#0F0D0C]'
@@ -158,29 +158,29 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
           </div>
         </div>
 
-        {/* Overlapping secondary real photograph from same album */}
+        {/* Overlapping secondary real photograph tucked cleanly inside column width */}
         {showSecondaryInset && secondaryFrame && (
           <div
-            className={`hidden sm:block absolute -bottom-9 z-20 w-24 md:w-32 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.32)] backdrop-blur-md border transition-transform duration-700 group-hover:-translate-y-2 ${
-              insetPosition === 'left' ? '-left-5 md:-left-8' : '-right-5 md:-right-8'
+            className={`hidden sm:block absolute -bottom-10 z-30 w-24 md:w-28 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.36)] backdrop-blur-md border transition-transform duration-700 group-hover:-translate-y-1.5 ${
+              insetPosition === 'left' ? 'left-4' : 'right-4'
             } ${
               isLight
-                ? 'bg-[#F6F4EF]/88 border-[#2C2520]/22'
-                : 'bg-[#14110F]/86 border-[#C8B598]/42'
+                ? 'bg-[#F6F4EF]/92 border-[#2C2520]/24'
+                : 'bg-[#14110F]/92 border-[#C8B598]/45'
             }`}
           >
             <div className="aspect-[3/4] overflow-hidden">
               <DriveImage
                 driveId={secondaryFrame.driveId}
                 alt={secondaryFrame.alt}
-                size={480}
+                size={420}
                 tone={tone}
                 objectPosition="50% 22%"
                 containerClassName="w-full h-full"
                 className="transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-            <div className="flex items-center justify-between pt-1 px-0.5 text-[8px] tracking-[0.18em] uppercase opacity-70">
+            <div className="flex items-center justify-between pt-1 px-0.5 text-[8px] tracking-[0.18em] uppercase opacity-75">
               <span>Chi tiết</span>
               <span className="font-condensed">02</span>
             </div>
@@ -188,12 +188,12 @@ const AlbumPlate: React.FC<AlbumPlateProps> = ({
         )}
       </div>
 
-      {/* Editorial Metadata Footer (optionally frosted organza card for Dreamy Portrait) */}
+      {/* Editorial Metadata Footer with guaranteed clearance below inset card */}
       <div
         className={
           frostedCaption
-            ? `mt-6 ${showSecondaryInset ? 'sm:mt-11' : ''} p-4 sm:p-5 border border-[#5B6D78]/20 bg-white/55 backdrop-blur-md`
-            : `mt-6 pt-3.5 border-t ${ruleColor} ${showSecondaryInset ? 'sm:mt-12' : ''}`
+            ? `mt-6 ${showSecondaryInset ? 'sm:mt-16' : ''} p-4 sm:p-5 border border-[#5B6D78]/20 bg-white/55 backdrop-blur-md`
+            : `mt-6 pt-3.5 border-t ${ruleColor} ${showSecondaryInset ? 'sm:mt-16' : ''}`
         }
       >
         <div className="flex items-start justify-between gap-3">
@@ -573,7 +573,7 @@ export const CollectionShowcase: React.FC<CollectionShowcaseProps> = ({
           aria-hidden="true"
         />
 
-        <div className="relative max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14">
           <CollectionHeader collection={c3} sealText={c3.sealLabel} />
 
           <div className="mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">

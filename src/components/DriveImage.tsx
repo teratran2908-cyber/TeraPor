@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getDriveImageUrls } from '../data/portfolioData';
 
 interface DriveImageProps {
@@ -28,16 +28,37 @@ export const DriveImage: React.FC<DriveImageProps> = ({
   const [urlIndex, setUrlIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
+  // Reset only when driveId changes
   useEffect(() => {
     setUrlIndex(0);
-    setLoaded(false);
     setFailed(false);
-  }, [driveId, size]);
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [driveId]);
+
+  // Safety check in case image finishes loading before listener binds
+  const setRef = useCallback((el: HTMLImageElement | null) => {
+    imgRef.current = el;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, []);
+
+  const handleLoad = () => {
+    setLoaded(true);
+    setFailed(false);
+  };
 
   const handleError = () => {
     if (urlIndex + 1 < urls.length) {
       setUrlIndex((prev) => prev + 1);
+      setLoaded(false);
     } else {
       setFailed(true);
       setLoaded(true);
@@ -51,40 +72,39 @@ export const DriveImage: React.FC<DriveImageProps> = ({
 
   return (
     <div className={`relative overflow-hidden ${bgClass} ${containerClassName}`}>
-      {/* Subtle loading shimmer layer */}
+      {/* Loading shimmer behind image only while waiting for network */}
       {!loaded && !failed && (
         <div
-          className="absolute inset-0 animate-pulse opacity-35"
+          className="absolute inset-0 z-0 animate-pulse opacity-45 pointer-events-none"
           style={{
             background:
               tone === 'light'
                 ? 'linear-gradient(120deg, #E7E0D4 20%, #F4EFE6 50%, #E7E0D4 80%)'
-                : 'linear-gradient(120deg, #171412 20%, #26211D 50%, #171412 80%)',
+                : 'linear-gradient(120deg, #171412 20%, #2B2520 50%, #171412 80%)',
           }}
         />
       )}
 
       {!failed ? (
         <img
+          ref={setRef}
           src={urls[urlIndex]}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
-          decoding={eager ? 'sync' : 'async'}
+          decoding="async"
           referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
+          onLoad={handleLoad}
           onError={handleError}
           style={{ objectPosition }}
-          className={`w-full h-full object-cover transition-opacity duration-700 ease-out ${
-            loaded ? 'opacity-100' : 'opacity-0'
-          } ${className}`}
+          className={`relative z-10 block w-full h-full object-cover ${className}`}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
           <div className="w-8 h-px bg-current opacity-40 mb-3" />
-          <span className="font-editorial italic text-lg opacity-80">
+          <span className="font-editorial italic text-lg opacity-85">
             {fallbackLabel || alt}
           </span>
-          <span className="text-[11px] tracking-[0.2em] uppercase opacity-50 mt-2">
+          <span className="text-[11px] tracking-[0.2em] uppercase opacity-55 mt-2">
             Khung hình lưu trữ
           </span>
         </div>

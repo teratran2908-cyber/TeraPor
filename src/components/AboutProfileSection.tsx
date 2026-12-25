@@ -78,19 +78,19 @@ export const AboutProfileSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Rotating fine-art seal stamp */}
-            <div className="hidden sm:block absolute -top-9 -right-9 z-20">
+            {/* Rotating fine-art seal stamp tucked inside top-right */}
+            <div className="hidden sm:block absolute -top-7 right-2 z-20">
               <EditorialSeal
                 topText="HỒ SƠ NGƯỜI MẪU · "
                 bottomText="HÀ NỘI · EST. 2006 · "
                 centerText="TT"
-                size={96}
+                size={88}
                 tone="light"
               />
             </div>
 
-            {/* Overlapping frosted secondary detail portrait */}
-            <div className="hidden sm:block absolute -right-8 -bottom-3 w-32 md:w-40 bg-[#F7F2E9]/90 backdrop-blur-md p-1.5 border border-[#2C2520]/22 shadow-2xl">
+            {/* Overlapping frosted secondary detail portrait tucked safely inside width */}
+            <div className="hidden sm:block absolute right-4 -bottom-4 w-28 md:w-32 bg-[#F7F2E9]/94 backdrop-blur-md p-1.5 border border-[#2C2520]/22 shadow-2xl z-20">
               <div className="aspect-[3/4] overflow-hidden">
                 <DriveImage
                   driveId={MODEL_PROFILE.secondaryPortrait.driveId}
@@ -101,7 +101,7 @@ export const AboutProfileSection: React.FC = () => {
                   containerClassName="w-full h-full"
                 />
               </div>
-              <p className="text-[9px] tracking-[0.18em] uppercase text-[#5C5349] mt-1.5 text-center">
+              <p className="text-[9px] tracking-[0.16em] uppercase text-[#5C5349] mt-1.5 text-center truncate">
                 {MODEL_PROFILE.secondaryPortrait.caption}
               </p>
             </div>

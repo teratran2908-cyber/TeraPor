@@ -119,12 +119,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAlbum, onExplore
             </h1>
 
             {/* Floating rotating circular publication seal */}
-            <div className="hidden sm:block absolute right-0 md:right-4 -top-4">
+            <div className="hidden sm:block absolute right-0 md:right-2 -top-7 z-0">
               <EditorialSeal
                 topText="LƯU TRỮ NGHỆ THUẬT · "
                 bottomText="HÀ NỘI · EST. 2006 · "
                 centerText={activeSlide.issue}
-                size={112}
+                size={96}
                 tone="dark"
               />
             </div>
@@ -201,11 +201,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAlbum, onExplore
             <span className="w-px h-14 bg-gradient-to-t from-transparent to-[#C8B598]/60" />
           </div>
 
-          <div className="relative w-full max-w-[460px] lg:max-w-[500px] xl:max-w-[520px] pb-14 sm:pb-12 lg:pr-8">
-            {/* Layer 1: Subtle translucent echo photograph shifted behind right edge */}
+          <div className="relative isolate w-full max-w-[440px] lg:max-w-[480px] xl:max-w-[500px]">
+            {/* Layer 1: Subtle translucent echo photograph tucked safely behind top-right */}
             <div
-              className="hidden md:block pointer-events-none absolute -top-7 -right-8 w-[64%] aspect-[3/4] overflow-hidden border border-[#C8B598]/22 opacity-30"
-              style={{ transform: `translate3d(0, ${parallaxY * -0.06}px, 0)` }}
+              className="hidden md:block pointer-events-none absolute -top-5 -right-5 -z-10 w-[56%] aspect-[3/4] overflow-hidden border border-[#C8B598]/22 opacity-28"
+              style={{ transform: `translate3d(0, ${parallaxY * -0.04}px, 0)` }}
               aria-hidden="true"
             >
               <DriveImage
@@ -219,29 +219,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAlbum, onExplore
               <div className="absolute inset-0 bg-[#0C0909]/35" />
             </div>
 
-            {/* Layer 2: Architectural metallic offset double frame */}
+            {/* Layer 2: Architectural metallic offset hairline frame */}
             <div
-              className="pointer-events-none absolute top-5 -right-2 sm:top-6 sm:-right-4 w-[90%] h-[86%] border border-[#C8B598]/35"
+              className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 -z-10 border border-[#C8B598]/32"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -top-6 -left-6 hidden sm:flex items-center gap-2 z-20"
+              className="pointer-events-none absolute -top-7 -left-4 hidden sm:flex items-center gap-2 z-20"
               aria-hidden="true"
             >
-              <span className="font-condensed text-7xl font-light leading-none text-[#E4D3BA]/40 tabular-nums">
+              <span className="font-condensed text-6xl font-light leading-none text-[#E4D3BA]/45 tabular-nums">
                 {activeSlide.issue}
               </span>
             </div>
 
-            {/* Layer 3: Primary Hero Portrait Frame */}
+            {/* Layer 3: Primary Hero Portrait Frame (100% unobstructed caption) */}
             <div
               className="relative z-10"
-              style={{ transform: `translate3d(0, ${parallaxY * -0.03}px, 0)` }}
+              style={{ transform: `translate3d(0, ${parallaxY * -0.02}px, 0)` }}
             >
               <CornerBrackets
                 colorClass="border-[#DECBA9]/80"
                 sizeClass="w-5 h-5"
-                offsetClass="-inset-2.5"
+                offsetClass="-inset-2"
               />
 
               <button
@@ -260,9 +260,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAlbum, onExplore
                     <DriveImage
                       driveId={slide.driveId}
                       alt={slide.title}
-                      size={1600}
+                      size={1200}
                       objectPosition={slide.objectPosition}
-                      eager={idx === 0}
+                      eager
                       containerClassName="w-full h-full"
                       className={idx === activeIndex ? 'animate-kenburns' : ''}
                     />
@@ -271,78 +271,78 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAlbum, onExplore
 
                 {/* Delicate atmospheric glow sheen */}
                 <div
-                  className="pointer-events-none absolute inset-0 z-10 opacity-30 mix-blend-screen"
+                  className="pointer-events-none absolute inset-0 z-10 opacity-25 mix-blend-screen"
                   style={{
                     background:
-                      'radial-gradient(circle at 80% 15%, rgba(244, 239, 230, 0.25) 0%, transparent 50%)',
+                      'radial-gradient(circle at 80% 15%, rgba(244, 239, 230, 0.22) 0%, transparent 50%)',
                   }}
                 />
 
                 {/* Measured gradient scrim at bottom for readable caption */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0C0909]/92 via-[#0C0909]/48 to-transparent z-20" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0C0909]/92 via-[#0C0909]/50 to-transparent z-20" />
 
-                {/* Floating frosted editorial caption bar inside main plate */}
+                {/* Floating editorial caption bar inside main plate */}
                 <div className="absolute inset-x-0 bottom-0 z-20 p-5 md:p-6 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-[10px] tracking-[0.24em] uppercase text-[#DECBA9] mb-1">
+                  <div className="min-w-0">
+                    <p className="text-[10px] tracking-[0.22em] uppercase text-[#DECBA9] mb-1 truncate">
                       {activeSlide.caption}
                     </p>
                     <h2 className="font-editorial text-2xl md:text-3xl font-normal text-[#F4EFE6] leading-tight">
                       {activeSlide.title}
                     </h2>
                   </div>
-                  <span className="shrink-0 w-10 h-10 border border-[#F4EFE6]/40 bg-[#0F0D0C]/45 backdrop-blur-sm flex items-center justify-center text-[#F4EFE6] group-hover:bg-[#F4EFE6] group-hover:text-[#0F0D0C] transition-colors">
+                  <span className="shrink-0 w-10 h-10 border border-[#F4EFE6]/45 bg-[#0F0D0C]/50 backdrop-blur-sm flex items-center justify-center text-[#F4EFE6] group-hover:bg-[#F4EFE6] group-hover:text-[#0F0D0C] transition-colors">
                     <ArrowRight size={15} />
                   </span>
                 </div>
               </button>
             </div>
 
-            {/* Layer 4: Overlapping Frosted Secondary Frame (Next Plate Preview) */}
-            <button
-              type="button"
-              onClick={() => setActiveIndex((activeIndex + 1) % slides.length)}
-              className="hidden sm:block group absolute -left-10 lg:-left-16 bottom-3 z-30 w-36 md:w-44 bg-[#171412]/80 backdrop-blur-md p-2 border border-[#C8B598]/45 shadow-[0_20px_50px_rgba(0,0,0,0.6)] cursor-pointer transition-transform duration-500 hover:-translate-y-1.5"
-              style={{ transform: `translate3d(0, ${parallaxY * -0.09}px, 0)` }}
-              aria-label={`Xem ảnh bìa kế tiếp: ${nextSlide.title}`}
-            >
-              <div className="aspect-[3/4] overflow-hidden">
-                <DriveImage
-                  driveId={nextSlide.driveId}
-                  alt={nextSlide.title}
-                  size={600}
-                  objectPosition={nextSlide.objectPosition}
-                  containerClassName="w-full h-full"
-                  className="transition-transform duration-700 group-hover:scale-106"
-                />
-              </div>
-              <div className="pt-2.5 pb-1 px-1 flex items-center justify-between text-left gap-2">
-                <span className="text-[9px] tracking-[0.18em] uppercase text-[#C8B598] shrink-0">
-                  Tiếp · {nextSlide.issue}
-                </span>
-                <span className="text-[11px] font-editorial italic text-[#F4EFE6]/90 truncate">
-                  {nextSlide.title}
-                </span>
-              </div>
-            </button>
+            {/* Layer 4: Clean Below-Frame Preview Strip + Slide Index Switcher (Zero Overlap) */}
+            <div className="relative z-20 mt-6 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => setActiveIndex((activeIndex + 1) % slides.length)}
+                className="group flex items-center gap-3.5 bg-[#171412]/85 backdrop-blur-md p-2 pr-4 border border-[#C8B598]/40 hover:border-[#DECBA9] transition-colors cursor-pointer min-w-0"
+                aria-label={`Xem ảnh bìa kế tiếp: ${nextSlide.title}`}
+              >
+                <div className="w-12 h-16 shrink-0 overflow-hidden bg-[#1D1917]">
+                  <DriveImage
+                    driveId={nextSlide.driveId}
+                    alt={nextSlide.title}
+                    size={360}
+                    objectPosition={nextSlide.objectPosition}
+                    containerClassName="w-full h-full"
+                    className="transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="text-left min-w-0">
+                  <span className="block text-[9px] tracking-[0.2em] uppercase text-[#C8B598]">
+                    Tiếp · {nextSlide.issue}
+                  </span>
+                  <span className="block text-sm font-editorial italic text-[#F4EFE6]/92 truncate max-w-[160px] sm:max-w-[190px]">
+                    {nextSlide.title}
+                  </span>
+                </div>
+              </button>
 
-            {/* Minimal Slide Index Switcher */}
-            <div className="absolute right-0 lg:right-8 bottom-0 flex items-center gap-1.5 z-30">
-              {slides.map((slide, idx) => (
-                <button
-                  key={slide.albumId}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Chọn ảnh bìa ${slide.issue}: ${slide.title}`}
-                  className={`flex items-center gap-2 py-1.5 px-2.5 text-[11px] font-condensed tracking-[0.14em] tabular-nums transition-all cursor-pointer ${
-                    idx === activeIndex
-                      ? 'text-[#F4EFE6] border-b border-[#C8B598] bg-[#C8B598]/10'
-                      : 'text-[#B3AEA7]/65 hover:text-[#F4EFE6] border-b border-transparent'
-                  }`}
-                >
-                  <span>{slide.issue}</span>
-                </button>
-              ))}
+              <div className="flex items-center gap-1 shrink-0">
+                {slides.map((slide, idx) => (
+                  <button
+                    key={slide.albumId}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Chọn ảnh bìa ${slide.issue}: ${slide.title}`}
+                    className={`py-2 px-2.5 text-xs font-condensed tracking-[0.14em] tabular-nums transition-all cursor-pointer ${
+                      idx === activeIndex
+                        ? 'text-[#F4EFE6] border-b border-[#C8B598] bg-[#C8B598]/12'
+                        : 'text-[#B3AEA7]/65 hover:text-[#F4EFE6] border-b border-transparent'
+                    }`}
+                  >
+                    <span>{slide.issue}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -146,7 +146,7 @@ export const AlbumDetailModal: React.FC<AlbumDetailModalProps> = ({
             </div>
 
             <div className="lg:col-span-5 space-y-5 relative">
-              <div className="hidden lg:block absolute -top-24 right-0">
+              <div className="hidden lg:flex justify-end -mb-1">
                 <EditorialSeal
                   topText="CHƯƠNG ARTBOOK · "
                   bottomText="TERA TRẦN · "

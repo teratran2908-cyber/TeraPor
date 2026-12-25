@@ -1000,8 +1000,9 @@ export const ALBUMS: Album[] = [
 ];
 
 export const getDriveImageUrls = (driveId: string, size = 1400): string[] => [
-  `https://lh3.googleusercontent.com/d/${driveId}=w${size}`,
   `https://drive.google.com/thumbnail?id=${driveId}&sz=w${Math.min(size, 1200)}`,
+  `https://lh3.googleusercontent.com/d/${driveId}=w${size}`,
+  `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`,
   `https://drive.google.com/uc?export=view&id=${driveId}`,
 ];
 
