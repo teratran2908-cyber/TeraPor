@@ -352,30 +352,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenAlbum, onExplore
       <div className="relative z-10 border-t border-[#C8B598]/22 bg-[#0E0B0A]/75 backdrop-blur-md">
         <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 py-4 flex flex-wrap items-center justify-between gap-4 text-[11px] tracking-[0.2em] uppercase text-[#B8B0A4]">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 tabular-nums">
-            <span>
-              <strong className="text-[#F4EFE6] font-condensed text-sm tracking-[0.1em] mr-2">
-                05
-              </strong>
-              Bộ sưu tập
-            </span>
-            <span>
-              <strong className="text-[#F4EFE6] font-condensed text-sm tracking-[0.1em] mr-2">
-                12
-              </strong>
-              Bộ ảnh
-            </span>
-            <span>
-              <strong className="text-[#F4EFE6] font-condensed text-sm tracking-[0.1em] mr-2">
-                60
-              </strong>
-              Khung hình
-            </span>
-            <span className="hidden sm:inline">
-              <strong className="text-[#F4EFE6] font-condensed text-sm tracking-[0.1em] mr-2">
-                170
-              </strong>
-              CM Chiều cao
-            </span>
+            {MODEL_PROFILE.stats.map((stat) => (
+              <span key={stat.label}>
+                <strong className="text-[#F4EFE6] font-condensed text-sm tracking-[0.1em] mr-1.5">
+                  {stat.value}
+                </strong>
+                <span className="text-[#DECBA9]/80 mr-1.5">{stat.unit}</span>
+                {stat.label}
+              </span>
+            ))}
           </div>
 
           <button
