@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-condensed: "Antonio", "Be Vietnam Pro", sans-serif;
+
+  --color-obsidian: #0f0d0c;
+  --color-charcoal: #171412;
+  --color-ivory: #f4efe6;
+  --color-cream: #ece4d6;
+  --color-champagne: #c8b598;
+  --color-silver: #b8b3ac;
+  --color-chrome: #d8d4ce;
+  --color-burgundy: #6e1d27;
+  --color-wine: #4e141c;
+  --color-jade: #2b4a43;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-float: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #0f0d0c;
+  color: #f4efe6;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background-color: #0f0d0c;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+/* Fine tactile print grain / analog paper texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Subtle fine-art rag paper fibers for light editorial chapters */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(76, 63, 49, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(114, 34, 42, 0.025) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Brushed chrome/metallic subtle sheen */
+.metallic-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(216, 212, 206, 0.14) 0%,
+    rgba(200, 181, 152, 0.05) 38%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(184, 179, 172, 0.04) 70%,
+    rgba(200, 181, 152, 0.12) 100%
+  );
+}
+
+/* Vertical editorial typography */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Subtle heritage architectural lattice */
+.heritage-lattice {
+  background-image:
+    linear-gradient(to right, rgba(114, 34, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(44, 74, 67, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(114, 34, 42, 0.04) 1px, transparent 1.5px);
+  background-size: 64px 64px, 64px 64px, 32px 32px;
+}
+
+/* Editorial dark grid lines */
+.editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(200, 181, 152, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 181, 152, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Metallic hairline divider */
+.hairline-champagne {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 181, 152, 0.55) 20%,
+    rgba(244, 239, 230, 0.78) 50%,
+    rgba(200, 181, 152, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+/* Editorial reveal transitions */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.95s var(--ease-editorial),
+    transform 0.95s var(--ease-editorial);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Curtain mask image reveal */
+.reveal-mask {
+  opacity: 0;
+  clip-path: inset(10% 0% 0% 0%);
+  transform: translateY(18px) scale(1.02);
+  transition:
+    opacity 1.05s var(--ease-editorial),
+    clip-path 1.15s var(--ease-editorial),
+    transform 1.15s var(--ease-editorial);
+}
+
+.reveal-mask.is-visible {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0%);
+  transform: translateY(0) scale(1);
+}
+
+/* Hero gentle Ken Burns drift */
+@keyframes kenburns-slow {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-slow 14s ease-out forwards;
+}
+
+/* Slow dreamlike orbital rotation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 46s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-slow 58s linear infinite reverse;
+}
+
+/* Ambient halo breathing */
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.09);
+    opacity: 1;
+  }
+}
+
+.animate-aura {
+  animation: aura-breathe 13s var(--ease-float) infinite;
+}
+
+.animate-aura-delayed {
+  animation: aura-breathe 16s var(--ease-float) -6s infinite reverse;
+}
+
+/* Gentle floating motion for luminous motes and detail frames */
+@keyframes float-mote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0);
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.35;
+  }
+}
+
+.animate-mote {
+  animation: float-mote var(--mote-dur, 12s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+/* Subtle horizontal drift for silk ribbon curves */
+@keyframes ribbon-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-16px, 10px, 0) rotate(1.1deg);
+  }
+}
+
+.animate-ribbon {
+  animation: ribbon-drift 18s var(--ease-float) infinite;
+}
+
+/* Audio equalizer bars */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+}
+
+.eq-playing .eq-bar:nth-child(1) {
+  animation: eq-bar 0.85s ease-in-out infinite;
+}
+.eq-playing .eq-bar:nth-child(2) {
+  animation: eq-bar 0.65s ease-in-out 0.15s infinite;
+}
+.eq-playing .eq-bar:nth-child(3) {
+  animation: eq-bar 0.95s ease-in-out 0.3s infinite;
+}
+
+/* Marquee divider ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle hairline shimmer sweep across buttons/plates */
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.group:hover .hover-light-sweep {
+  animation: light-sweep 1.2s var(--ease-editorial) forwards;
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item,
+  .reveal-mask {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-kenburns,
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-aura,
+  .animate-aura-delayed,
+  .animate-mote,
+  .animate-ribbon,
+  .eq-playing .eq-bar {
+    animation: none !important;
+  }
+}
