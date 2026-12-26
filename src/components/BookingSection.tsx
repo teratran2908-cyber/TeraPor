@@ -410,7 +410,7 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                       className="inline-flex items-center gap-2 border border-[#C8B598]/45 text-[#F4EFE6] px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase hover:border-[#F4EFE6] transition-colors"
                     >
                       <Mail size={14} />
-                      <span>Ứng dụng Mail</span>
+                      <span>Gửi ngay lập tức</span>
                     </a>
                     <button
                       type="button"
