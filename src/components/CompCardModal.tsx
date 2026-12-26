@@ -1,16 +1,19 @@
-import React, { useEffect } from 'react';
-import { Printer, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FileDown, Loader2, Printer, X } from 'lucide-react';
 import { getAlbumById, MODEL_PROFILE } from '../data/portfolioData';
+import { downloadCompCardPdf } from '../utils/exportCompCardPdf';
 import { DriveImage } from './DriveImage';
 
 interface CompCardModalProps {
   onClose: () => void;
+  onNotify?: (message: string) => void;
 }
 
 const PORTFOLIO_URL = 'https://teratran2908-cyber.github.io/portfolio/';
 const HIGHLIGHT_ALBUM_IDS = ['hong-nhan-giua-thac-ngan', 'mong-co', 'huyen-anh'];
 
-export const CompCardModal: React.FC<CompCardModalProps> = ({ onClose }) => {
+export const CompCardModal: React.FC<CompCardModalProps> = ({ onClose, onNotify }) => {
+  const [downloading, setDownloading] = useState(false);
   const highlights = HIGHLIGHT_ALBUM_IDS.map((id) => getAlbumById(id)).filter(Boolean);
 
   useEffect(() => {
@@ -24,6 +27,19 @@ export const CompCardModal: React.FC<CompCardModalProps> = ({ onClose }) => {
       window.removeEventListener('keydown', onKey);
     };
   }, [onClose]);
+
+  const handleDownloadPdf = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadCompCardPdf();
+      onNotify?.('Đã tải xuống file TERA-TRAN-Comp-Card.pdf.');
+    } catch {
+      onNotify?.('Chưa tạo được PDF tự động. Vui lòng thử nút In / Lưu PDF.');
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const handlePrint = () => {
     window.print();
@@ -40,21 +56,34 @@ export const CompCardModal: React.FC<CompCardModalProps> = ({ onClose }) => {
       <div className="no-print flex flex-wrap items-center justify-between gap-3 px-5 md:px-10 py-4 bg-[#0E0B0A] border-b border-[#C8B598]/24 shrink-0">
         <div>
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#DECBA9]">
-            Comp Card · Bản xem trước in / Lưu PDF
+            Comp Card · Khổ A4 (1 trang)
           </p>
           <p className="text-xs text-[#A8A097] mt-0.5">
-            Chọn &ldquo;Lưu dưới dạng PDF (Save as PDF)&rdquo; trong hộp thoại in để tải xuống.
+            Tải trực tiếp file PDF sạch sẽ, không dính thanh công cụ hay trang thừa.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            disabled={downloading}
+            className="inline-flex items-center gap-2 bg-[#F4EFE6] text-[#0F0D0C] px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#DECBA9] transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-wait"
+          >
+            {downloading ? (
+              <Loader2 size={14} className="animate-spin" />
+            ) : (
+              <FileDown size={14} />
+            )}
+            <span>{downloading ? 'Đang tạo PDF...' : 'Tải file PDF'}</span>
+          </button>
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 bg-[#F4EFE6] text-[#0F0D0C] px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#DECBA9] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 border border-[#C8B598]/45 text-[#F4EFE6] px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase hover:border-[#F4EFE6] transition-colors cursor-pointer"
           >
             <Printer size={14} />
-            <span>In / Lưu PDF</span>
+            <span className="hidden sm:inline">In</span>
           </button>
           <button
             type="button"

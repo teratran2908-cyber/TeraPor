@@ -134,7 +134,9 @@ export default function App() {
         />
       )}
 
-      {compCardOpen && <CompCardModal onClose={() => setCompCardOpen(false)} />}
+      {compCardOpen && (
+        <CompCardModal onClose={() => setCompCardOpen(false)} onNotify={notify} />
+      )}
 
       {/* Subtle Editorial Toast */}
       <div

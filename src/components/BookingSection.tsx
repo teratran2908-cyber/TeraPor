@@ -388,28 +388,47 @@ export const BookingSection: React.FC<BookingSectionProps> = ({
                 </button>
               </div>
 
-              {/* Honest prepared draft actions */}
+              {/* Honest prepared draft actions that work on all devices */}
               {preparedMailto && (
-                <div className="mt-4 pt-5 border-t border-[#C8B598]/30 bg-[#1B1714]/90 p-5 space-y-3">
-                  <p className="text-xs text-[#E4D3BA]">
-                    Bản nháp đặt lịch đã sẵn sàng. Do website chưa kết nối máy chủ gửi thư, bạn hãy gửi trực tiếp qua ứng dụng email hoặc sao chép nội dung để gửi qua Facebook Messenger.
+                <div className="mt-4 pt-5 border-t border-[#C8B598]/30 bg-[#1B1714]/90 p-5 space-y-4">
+                  <p className="text-xs text-[#E4D3BA] leading-relaxed">
+                    Bản nháp đặt lịch đã sẵn sàng. Nếu máy bạn không tự mở ứng dụng email mặc định, hãy chọn <strong className="font-medium text-[#F4EFE6]">Gửi qua Gmail Web</strong>, sao chép nội dung hoặc nhắn trực tiếp qua Facebook.
                   </p>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <a
-                      href={preparedMailto}
-                      className="inline-flex items-center gap-2 bg-[#C8B598] text-[#0F0D0C] px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-[#F4EFE6] transition-colors"
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MODEL_PROFILE.contact.email)}&su=${encodeURIComponent(`[Đặt lịch] ${form.type} — ${form.name.trim()}`)}&body=${encodeURIComponent(buildBriefText())}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#C8B598] text-[#0F0D0C] px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase hover:bg-[#F4EFE6] transition-colors"
                     >
                       <Mail size={14} />
-                      <span>Mở ứng dụng Email</span>
+                      <span>Gửi qua Gmail Web</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                    <a
+                      href={preparedMailto}
+                      className="inline-flex items-center gap-2 border border-[#C8B598]/45 text-[#F4EFE6] px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase hover:border-[#F4EFE6] transition-colors"
+                    >
+                      <Mail size={14} />
+                      <span>Ứng dụng Mail</span>
                     </a>
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-2 border border-[#C8B598]/45 text-[#F4EFE6] px-5 py-2.5 text-[11px] tracking-[0.2em] uppercase hover:border-[#F4EFE6] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 border border-[#C8B598]/45 text-[#F4EFE6] px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase hover:border-[#F4EFE6] transition-colors cursor-pointer"
                     >
                       {copiedSummary ? <Check size={14} /> : <Copy size={14} />}
                       <span>{copiedSummary ? 'Đã sao chép' : 'Sao chép tóm tắt'}</span>
                     </button>
+                    <a
+                      href={MODEL_PROFILE.contact.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-[#C8B598]/35 text-[#DECBA9] px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase hover:border-[#F4EFE6] hover:text-[#F4EFE6] transition-colors"
+                    >
+                      <span>Nhắn Facebook</span>
+                      <ArrowUpRight size={13} />
+                    </a>
                   </div>
                 </div>
               )}
